@@ -11,16 +11,16 @@ jobs:
   test:
     environment: testing
     runs-on: ubuntu-latest
-    # container:
-    #   image: node:16
+    container:
+      image: node:16
     env:
-      MONGODB_CONNECTION_PROTOCOL: mongodb+srv
-      MONGODB_CLUSTER_ADDRESS: cluster.d8dqdw5.mongodb.net
+      MONGODB_CONNECTION_PROTOCOL: mongodb
+      MONGODB_CLUSTER_ADDRESS: custom_mongodb
       MONGODB_USERNAME: root
       MONGODB_PASSWORD: password
       PORT: 8080
     services:
-      mongodb:
+      custom_mongodb:
         image: mongo
         env:
           MONGO_INITDB_ROOT_USERNAME: root
